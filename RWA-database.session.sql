@@ -1,1 +1,0 @@
-INSERT INTO category (categoryTitle) VALUES ('Pets');
