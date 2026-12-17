@@ -22,3 +22,5 @@ povezivanje sa podacima u bazi, rutiranje.
 <img src="docs/images/Screenshot_8.png" width="100%" />
 <img src="docs/images/Screenshot_5.png" width="100%" />
 <img src="docs/images/Screenshot_3.png" width="100%" />
+<img src="docs/images/Screenshot_9.png" width="100%" />
+<img src="docs/images/Screenshot_10.png" width="100%" />
