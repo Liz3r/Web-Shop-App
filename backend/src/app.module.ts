@@ -9,6 +9,7 @@ import { AnnouncementModule } from './announcement/announcement.module';
 import { Announcement } from './announcement/entities/announcement.entity';
 import { Category } from './category/entities/category.entity';
 import { CategoryModule } from './category/category.module';
+import { CategorySeeder } from './seeders/category.seeder';
 
 @Module({
   imports: [AuthModule,
@@ -25,11 +26,15 @@ import { CategoryModule } from './category/category.module';
         allowPublicKeyRetrieval: true
       }
     }),
+
+    
     UserModule,
     AnnouncementModule,
-    CategoryModule
+    CategoryModule,
+    
+    TypeOrmModule.forFeature([Category]),
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [AppService, CategorySeeder],
 })
 export class AppModule {}

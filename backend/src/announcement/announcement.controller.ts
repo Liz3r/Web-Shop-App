@@ -15,13 +15,18 @@ export class AnnouncementController {
   @UseInterceptors(FileInterceptor('picture'))
   create(@UploadedFile(new ParseFilePipe({
     validators: [
-      new MaxFileSizeValidator({ maxSize: 1024*1024 }),
-      new FileTypeValidator({ fileType: 'image/jpeg' }),
+      new MaxFileSizeValidator({ maxSize: 1024*1024*5 }),
+      new FileTypeValidator({ fileType: /^image\/jpeg$/})//'image/jpeg' }),
     ],
   })) file: Express.Multer.File, @Body() body: CreateAnnouncementDto, @Request() req) {
+    console.log({
+        mimetype: file.mimetype,
+        size: file.size,
+        originalname: file.originalname,
+    });
     const fileUrl = `http://localhost:3000/uploads/${file.filename}`; 
     const userId = req.payload.id;
-    return this.announcementService.create(body, userId, fileUrl);;
+    return this.announcementService.create(body, userId, fileUrl);
   }
 
   @Get('getPageInAllAnnouncements/:page/:pageSize')
